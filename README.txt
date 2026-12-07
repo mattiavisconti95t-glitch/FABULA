@@ -1,0 +1,1 @@
+Versione 0.7. Sostituire index.html. Carte originali provvisorie; cinque immagini mancanti. Test motore separazione portali; interfaccia non verificata su iPhone.
