@@ -1,0 +1,1 @@
+Versione 0.5: immagini originali intere, senza ritagli. Le immagini senza HUD non sono ancora disponibili; cinque Favole restano senza illustrazione. Layout bloccato al viewport. Pubblicare su GitHub Pages; anteprima HTML iOS non adatta.

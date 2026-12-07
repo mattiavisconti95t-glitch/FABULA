@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';import {Game,heroes,monsters} from './engine.mjs';
+assert.equal(heroes.length,45);assert.equal(monsters.length,15);let g=new Game(()=>0);for(let i=0;i<6;i++){let j=g.market.findIndex(c=>c.cost<=g.p.coins);if(j>=0)g.buy(j);else g.passDraft()}assert.equal(g.phase,'market');assert.ok(g.players[0].team.length<=3);assert.ok(g.players[1].team.length<=3);g.p.coins=10;g.refresh();assert.equal(g.p.coins,8);g.passMarket();g.attack(0);let m=g.monster;g.resolveRound();if(g.phase==='combat'){g.retreat();assert.equal(g.portals[0].active,m)}g.endTurn();assert.equal(g.phase,'market');console.log('Test base superati');
+let d=new Game(()=>0);d.players[0].coins=0;for(let i=0;i<6;i++){if(d.p.coins>=d.market[0].cost)d.buy(0);else d.passDraft()}assert.equal(d.phase,'market');assert.equal(d.players[0].team.length,0);assert.ok(d.players[1].team.length>=2&&d.players[1].team.length<=3);assert.equal(d.players[0].coins,1);console.log('Draft con risorse insufficienti: OK');
+const setup=(ids,mid=1,decide=()=>null,rng=()=>0)=>{let g=new Game(rng,decide);g.active=0;g.phase='portals';g.p.team=ids.map(id=>structuredClone(heroes[id-1]));g.portals[0].active=structuredClone(monsters[mid-1]);g.attack(0);return g};
+let a=setup([24,2],1,({key})=>key==='seal'?1:null);a.resolveRound();assert.equal(a.p.team[1].hp,3);assert.equal(a.p.coins,9);assert.equal(a.p.team[0].used,true);
+let b=setup([6],4);b.resolveRound();b.retreat();assert.equal(b.p.coins,12);assert.equal(b.portalState(0),'occupied');
+let c=setup([39],13,()=>null,()=>0);c.resolveRound();assert.equal(c.monster.damage,2);
+let e=setup([45],1,()=>null,()=>0.9);e.hurt(e.p.team[0],99);assert.equal(e.p.team[0].hp,1);
+let f=setup([16],5);f.p.team[0].hp=2;f.resolveRound();assert.equal(f.p.team[0].hp,2);
+let h=setup([7,8],4,({key})=>key==='aldric-protect'?1:null);h.hurt(h.p.team[1],2);assert.equal(h.p.team[0].hp,4);assert.equal(h.p.team[1].hp,3);
+let j=setup([1],1);j.monster.hp=0;j.resolveRound();assert.equal(j.p.points,1);assert.equal(j.portalState(0),'ready');
+console.log('7 scenari mirati abilità e portali: OK');
+let k=new Game(()=>0);for(let i=0;i<6;i++)k.passDraft();k.buy(0);assert.equal(k.phase,'market');assert.throws(()=>k.buy(0));k.passMarket();assert.equal(k.phase,'portals');
+let q=setup([31,32]);q.phase='market';q.buyLimit=1;q.bought=0;let price=q.market[0].cost;let coins=q.p.coins;q.buy(0);assert.equal(q.p.coins,coins-price+1);q.sell(0);assert.equal(q.p.coins,coins-price+3);
+let z=setup([1]);z.portals[0].deck=[];z.monster.hp=0;z.resolveRound();assert.equal(z.portalState(0),'broken');assert.throws(()=>z.attack(0));
+let v=setup([1]);v.p.points=5;v.monster.hp=0;v.resolveRound();assert.equal(v.phase,'finished');assert.equal(v.p.points,6);
+let w=setup([6],4);w.resolveRound();w.retreat();let hp=w.portals[0].active.hp;w.endTurn();w.p.team=[structuredClone(heroes[0])];w.passMarket();w.attack(0);assert.equal(w.monster.hp,hp);
+console.log('5 scenari aggiuntivi: OK');
