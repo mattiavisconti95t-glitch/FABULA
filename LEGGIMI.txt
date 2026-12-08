@@ -1,1 +1,21 @@
-Versione 0.5: immagini originali intere, senza ritagli. Le immagini senza HUD non sono ancora disponibili; cinque Favole restano senza illustrazione. Layout bloccato al viewport. Pubblicare su GitHub Pages; anteprima HTML iOS non adatta.
+FABULA 0.18 — versione locale contro CPU
+
+INSTALLAZIONE GITHUB PAGES
+1. Estrai questo archivio ZIP sul dispositivo.
+2. Carica i file estratti nella radice del repository FABULA, non il file ZIP.
+3. Sovrascrivi index.html se richiesto. Il file fabula-018.html è un secondo ingresso identico, dedicato a questa versione.
+4. Commit changes e controlla la spunta verde in Actions.
+5. Avvia da https://mattiavisconti95t-glitch.github.io/FABULA/fabula-018.html
+
+Non occorre modificare o cancellare le vecchie immagini sul repository.
+La nuova versione usa file grafici v18-* e alcuni precedenti asset di supporto f12_*.
+
+CONTROLLI
+Tocco breve: apre la carta. Pressione e trascinamento: acquisto, vendita o riordino durante la fase prevista.
+Durante una proposta di abilità toccare la carta evidenziata o ATTIVA, quindi il bersaglio.
+Il giocatore avversario è gestito dalla CPU. Nessun servizio esterno è richiesto.
+
+VERIFICHE
+Test di rendering e interazione con Chromium in viewport mobile (390 × 750), senza scroll: acquisto mediante trascinamento, attacco, round.
+100 partite simulate con due strategie automatiche sul motore, concluse senza violazioni degli invarianti controllati.
+Non è un collaudo su iPhone fisico e non sostituisce un playtest umano completo di tutte le abilità.
